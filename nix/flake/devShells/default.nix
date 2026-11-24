@@ -1,6 +1,6 @@
 {inputs, ...}: let
   # Skills from darkmatter/skills exposed to agents working in this repo.
-  # .agents/ is generated (gitignored); bump with `nix flake update darkmatter-skills`.
+  #echo $PATH | tr -s ":" "\n" .agents/ is generated (gitignored); bump with `nix flake update darkmatter-skills`.
   repoSkills = ["darkmatter-repo-setup"];
   hasApps = builtins.pathExists ../../../apps;
   hasTypeScript = builtins.pathExists ../../../package.json;
@@ -26,7 +26,7 @@ in {
 
     devShells.default = pkgs.mkShell {
       packages =
-        [pkgs.git config.treefmt.build.wrapper]
+        [pkgs.git config.treefmt.build.wrapper config.packages.prelude-shell]
         ++ lib.optionals hasTypeScript [pkgs.bun pkgs.nodejs_24]
         ++ lib.optionals hasRust [pkgs.cargo pkgs.rustc pkgs.rustfmt pkgs.clippy pkgs.rust-analyzer]
         # Builds crates/cloudflare-worker-example into a Worker bundle. nixpkgs
