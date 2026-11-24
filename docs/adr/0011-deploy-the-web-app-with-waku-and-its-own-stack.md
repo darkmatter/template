@@ -43,7 +43,8 @@ surface the template demonstrates without a second implementation.
 
 ## Trade-offs
 
-There are now two Alchemy stacks; contributors pick the stack by app.
-`alchemy dev` needs a Cloudflare profile, so `bun run web` remains the
-credential-free way to run the page. Waku's Alchemy adapter pins an exact Waku
-release, which in turn pins React, so those versions move together.
+There are two Alchemy stacks; contributors pick the stack by app.
+`alchemy dev` uses local state and runs without Cloudflare credentials;
+deploys still use the shared Cloudflare state store. Waku's Alchemy adapter
+pins an exact Waku release, which in turn pins React, so those versions move
+together.

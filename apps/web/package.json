@@ -10,7 +10,7 @@
     "build": "waku build",
     "deploy": "alchemy deploy ./alchemy.run.ts",
     "destroy": "alchemy destroy ./alchemy.run.ts",
-    "dev": "alchemy dev ./alchemy.run.ts",
+    "dev": "./node_modules/.bin/alchemy dev ./alchemy.run.ts",
     "plan": "alchemy plan ./alchemy.run.ts",
     "start": "bun dist/serve-node.js",
     "typecheck": "tsc --noEmit"

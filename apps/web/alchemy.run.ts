@@ -1,6 +1,7 @@
 import * as Alchemy from "alchemy";
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 
 import { workerEnv } from "#worker-env.ts";
 
@@ -13,7 +14,13 @@ export default Alchemy.Stack(
   "AgentHarnessWeb",
   {
     providers: Cloudflare.providers(),
-    state: Cloudflare.state(),
+    // The local Waku server does not need the Cloudflare deployment state.
+    state: Layer.unwrap(
+      Alchemy.ALCHEMY_DEV.pipe(
+        Effect.map((dev) => (dev ? Alchemy.localState() : Cloudflare.state())),
+        Effect.orDie,
+      ),
+    ),
   },
   Effect.gen(function* () {
     const stage = yield* Alchemy.Stage;

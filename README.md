@@ -324,9 +324,10 @@ x dev
 ```
 
 `x dev` runs `alchemy dev` for `apps/web`, serving the Waku app locally in
-`workerd` on <http://localhost:3000> with `/api/status` and `/api/metrics`
-(first run prompts for `alchemy login`). To build and run the same app on Bun
-without a Cloudflare profile—matching the container and Kubernetes path—run:
+`workerd` on <http://localhost:3000> with `/api/status` and `/api/metrics`.
+It uses local Alchemy state and does not require Cloudflare credentials.
+To build and run the same app on Bun, as the container and Kubernetes
+deployments do, run:
 
 ```sh
 bun run web

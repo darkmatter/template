@@ -52,10 +52,10 @@ curl -sS http://127.0.0.1:4319/runs \
 ```
 
 `x dev` serves the architecture page at <http://localhost:3000> through
-`alchemy dev`, which needs a Cloudflare profile (`alchemy login`). Without
-one, `bun run web` builds and serves it on Bun at the same address. The web
-app is an operational shell around the demo; a provider-backed agent is
-intentionally not preconfigured.
+`alchemy dev` without Cloudflare credentials. `bun run web` builds and
+serves the same app on Bun at that address. The web app is an operational
+shell around the demo; a provider-backed agent is intentionally not
+preconfigured.
 
 Always run Vitest through `bun run test`, never `bun test`. Format TypeScript,
 JSON, Markdown, and Nix with `x fmt`; format Rust with `cargo fmt --all`.
