@@ -2,7 +2,7 @@
 
 This directory is the encrypted source of truth for secrets used by environments. The committed fixture contains only a harmless demonstration value and was encrypted with a throwaway age recipient; its private key was deliberately not committed.
 
-Before adopting this repository, create an age key for the team, replace the recipient in `.sops.yaml`, then create real per-environment files:
+Before adopting this repository, create an age key for the team, replace the recipients in [`sops.nix`](sops.nix), and run `x files` to render the root `.sops.yaml`. Then create real per-environment files; sops applies the same rules from any directory:
 
 ```sh
 age-keygen -o ~/.config/sops/age/keys.txt

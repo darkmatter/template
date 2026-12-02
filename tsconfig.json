@@ -1,14 +1,11 @@
 {
   "$schema": "./node_modules/@effect/tsgo/schema.json",
-  "extends": "@repo/tooling/tsconfig",
   "compilerOptions": {
-    "types": ["node", "bun"],
     "plugins": [
       {
-        "name": "@effect/language-service",
-        "allowedDuplicatedPackages": ["@distilled.cloud/core"],
-        "diagnostics": false,
-        "ignoreEffectWarningsInTscExitCode": true,
+        "allowedDuplicatedPackages": [
+          "@distilled.cloud/core"
+        ],
         "diagnosticSeverity": {
           "abortControllerInEffect": "warning",
           "asyncFunction": "warning",
@@ -32,10 +29,22 @@
           "processEnv": "warning",
           "processEnvInEffect": "warning",
           "unsafeEffectTypeAssertion": "warning"
-        }
+        },
+        "diagnostics": false,
+        "ignoreEffectWarningsInTscExitCode": true,
+        "name": "@effect/language-service"
       }
+    ],
+    "types": [
+      "node",
+      "bun"
     ]
   },
-  "include": ["vite.config.ts"],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ],
+  "extends": "@repo/tooling/tsconfig",
+  "include": [
+    "vite.config.ts"
+  ]
 }

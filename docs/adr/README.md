@@ -21,6 +21,7 @@ local examples.
 | [0010](0010-run-oxc-and-vitest-through-vite-plus.md)            | accepted | Run Oxc and Vitest through Vite+                |
 | [0011](0011-deploy-the-web-app-with-waku-and-its-own-stack.md)  | accepted | Deploy the web app with Waku and its own stack  |
 | [0012](0012-build-agents-with-yielded-agent.md)                 | accepted | Build agents with `@yielded/agent`              |
+| [0013](0013-author-configuration-in-nix.md)                     | proposed | Author configuration in Nix                     |
 
 ## Format
 

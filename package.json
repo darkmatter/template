@@ -12,7 +12,7 @@
     "harnessd": "bun apps/harnessd/src/server.ts",
     "check": "bun run lint:boundaries && tsc && bun run --filter './apps/*' --filter './packages/*' typecheck",
     "lint:root": "bash ops/policies/repo-root/check.sh",
-    "lint:boundaries": "depcruise --config .config/dependency-cruiser.cjs packages $(test ! -d apps || echo apps)",
+    "lint:boundaries": "depcruise --config .config/dependency-cruiser.json packages $(test ! -d apps || echo apps)",
     "check:rust": "cargo check --workspace",
     "generate:bun-nix": "nix run .#bun2nix -- -l bun.lock -c ../ -o nix/bun.nix && nix fmt nix/bun.nix",
     "test": "vp test run",

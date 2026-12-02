@@ -26,6 +26,7 @@ toolchain, and boundaries; replace the example domain with your own.
   - [Declarative infrastructure with Alchemy, Waku, and Postgres](#declarative-infrastructure-with-alchemy-waku-and-postgres)
   - [Checked-in encrypted secrets with SOPS and age](#checked-in-encrypted-secrets-with-sops-and-age)
   - [Hermetic Nix environments, layered entrypoints, and multi-stack CI](#hermetic-nix-environments-layered-entrypoints-and-multi-stack-ci)
+  - [Configuration authored in Nix](#configuration-authored-in-nix)
   - [Durable context ownership: `AGENTS.md` and ADRs](#durable-context-ownership-agentsmd-and-adrs)
 - [Repository layout](#repository-layout)
 - [Install](#install)
@@ -40,7 +41,7 @@ toolchain, and boundaries; replace the example domain with your own.
 
 - **Applied in:** [`ops/`](ops/README.md),
   [`ops/policies/repo-root/allowed`](ops/policies/repo-root/allowed),
-  [`.config/`](.config/dependency-cruiser.cjs),
+  [`.config/`](.config/dependency-cruiser.json),
   [ADR 0001](docs/adr/0001-keep-ops-as-the-operational-boundary.md)
 - **Convention:** `ops/` owns the operational life of the repository: operator
   commands (`ops/bin/`), container recipes (`ops/container/`), local Compose
@@ -61,7 +62,8 @@ toolchain, and boundaries; replace the example domain with your own.
 
 ### Deep modules and enforced package boundaries
 
-- **Applied in:** [`.config/dependency-cruiser.cjs`](.config/dependency-cruiser.cjs),
+- **Applied in:** [`nix/files/dependency-cruiser.nix`](nix/files/dependency-cruiser.nix)
+  (rendered to `.config/dependency-cruiser.json`),
   [`packages/tooling/src/organization.ts`](packages/tooling/src/organization.ts),
   [`packages/agent-core/src/index.ts`](packages/agent-core/src/index.ts),
   [ADR 0008](docs/adr/0008-enforce-package-boundaries.md)
@@ -177,13 +179,15 @@ toolchain, and boundaries; replace the example domain with your own.
 
 ### Checked-in encrypted secrets with SOPS and age
 
-- **Applied in:** [`.sops.yaml`](.sops.yaml),
-  [`ops/secrets/`](ops/secrets/README.md),
+- **Applied in:** [`ops/secrets/sops.nix`](ops/secrets/sops.nix) (rendered to
+  `.sops.yaml`), [`ops/secrets/`](ops/secrets/README.md),
   [`apps/web/src/worker-env.ts`](apps/web/src/worker-env.ts),
   [ADR 0003](docs/adr/0003-store-deploy-time-secrets-with-sops.md)
 - **Convention:** Deploy-time and bootstrap secrets are committed encrypted in
   `ops/secrets/` using SOPS and `age` recipients declared in `.sops.yaml`
   (`encrypted_regex` encrypts secret fields while keeping keys reviewable).
+  The rules live in one root `.sops.yaml`, because sops reads the nearest
+  config above the directory it runs in, not above the file.
   Plaintext `.env*` files, decrypted outputs, and `*.agekey` private keys are
   gitignored. Composition roots resolve secrets at deploy or startup time (via
   `alchemy-sops` for Workers or KSOPS in Kubernetes) and never expose decrypted
@@ -215,6 +219,28 @@ toolchain, and boundaries; replace the example domain with your own.
   Disabling lifecycle scripts during install makes patching explicit, and
   checking every stack on every PR ensures Rust, Nix, containers, and flake
   slices never rot behind a green TypeScript test run.
+
+### Configuration authored in Nix
+
+- **Applied in:** [`nix/files/`](nix/files/default.nix),
+  [`ops/secrets/sops.nix`](ops/secrets/sops.nix),
+  [`ops/policies/dependencies/renovate.nix`](ops/policies/dependencies/renovate.nix),
+  [`.gitattributes`](.gitattributes),
+  [ADR 0013](docs/adr/0013-author-configuration-in-nix.md) (proposed)
+- **Convention:** Configuration the repository controls is written in Nix.
+  The files tools read (`tsconfig.json`, `.sops.yaml`, `.gitignore`, the CI
+  workflow, Renovate and dependency-cruiser configs) are rendered outputs,
+  committed where their tool looks for them and listed as `linguist-generated`
+  in `.gitattributes`. Edit the Nix source named in a file's header and run
+  `x files` (`nix run .#write-files`); `nix flake check` fails when a committed
+  copy drifts. A source lives with its owner: operational sources stay under
+  `ops/`, repository plumbing lives in `nix/files/`. Hand-written JSON is for
+  data (lockfiles, encrypted secrets, dashboards) and for the package
+  manifests that package managers rewrite.
+- **Why:** `flake.nix` has to be Nix, so Nix is the only language that can
+  configure everything else without adding a second one. It is indifferent to
+  whether a repository is TypeScript, Rust, or Go, and the module system
+  merges contributions and checks types across files.
 
 ### Durable context ownership: `AGENTS.md` and ADRs
 
