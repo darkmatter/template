@@ -60,6 +60,12 @@
         description = "Format with Vite+ (oxfmt) and treefmt (alejandra)";
       };
 
+      files = {
+        exec = "nix run .#write-files";
+        description = "Render the repository files declared in Nix";
+        details = "nix/files/default.nix imports every source; nix flake check fails when a rendered file drifts.";
+      };
+
       "ops:container-image" = {
         exec = "just container-image";
         description = "Build the web image with Nix and load it into Docker";

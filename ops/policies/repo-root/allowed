@@ -8,6 +8,7 @@
 .cargo
 .config
 .envrc
+.gitattributes
 .github
 .gitignore
 .gitmodules

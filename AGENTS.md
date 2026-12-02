@@ -26,6 +26,7 @@ tsgo, Vite+ for oxlint/oxfmt/Vitest, Nix flake-parts + Prelude).
 | `nix/flake/`                        | Thin public Nix-output layer (apps, checks, devShells, packages) |
 | `nix/demo/`                         | Nix package and smoke-check implementation                       |
 | `nix/prelude.nix`                   | Prelude command catalogue (`x` menu, MOTD, docs)                 |
+| `nix/files/`                        | Nix sources for rendered repo files (ADR 0013)                   |
 | `nix/bun.nix`                       | Generated Bun dependency lock for Nix builds (`bun2nix`)         |
 | `ops/`                              | Operational surface — see [ops/README.md](ops/README.md)         |
 | `docs/`                             | Architecture and getting-started docs                            |
@@ -53,6 +54,11 @@ application schema still belongs beside the application that uses it.
 ## Tooling
 
 - Run installs and scripts with Bun from the repository root.
+- Files listed as `linguist-generated` in `.gitattributes` are rendered from
+  Nix (ADR 0013). Never edit them by hand: edit the Nix source named in the
+  file's header (`nix/files/default.nix` imports every source), then run
+  `x files` (`nix run .#write-files`). `nix flake check` fails when one
+  drifts.
 - Use `.ts` for Bun-owned source. Do not add new `.mjs` application files.
 - Typecheck with `tsc` / tsgo: `bun run check`. Do not use `tsc` from an
   unpatched TypeScript 5 install. The root `prepare` script patches tsgo
@@ -91,6 +97,7 @@ automatic entry). Inside the shell:
 - `x test` — Vitest
 - `x lint` — `vp lint` (oxlint)
 - `x fmt` — `vp fmt` + treefmt (alejandra)
+- `x files` — render the files declared in Nix (`nix run .#write-files`)
 - `x install` — `bun install`
 - `x ops:container-config` — validate the local Compose stack
 
@@ -218,8 +225,10 @@ image reference. Production uses a digest rather than a mutable image tag.
 ## Secrets
 
 - Secrets are SOPS-encrypted with `age` in `ops/secrets/`.
-- `.sops.yaml` defines creation rules; `encrypted_regex` encrypts only
-  `data` and `stringData` fields.
+- `.sops.yaml` (rendered from `ops/secrets/sops.nix`) defines creation
+  rules; files under `ops/secrets/` encrypt only `data` and `stringData`.
+  Keep one root `.sops.yaml`: sops reads the nearest config above the
+  directory it runs in, so a nested one is silently skipped.
 - Never commit an age private key, a decrypted file, or a plaintext
   `.env` file.
 - Environment compositions should reference secrets through their

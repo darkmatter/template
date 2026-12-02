@@ -19,6 +19,10 @@
     # github:darkmatter/skills can't lock this to a local path.
     darkmatter-skills.url = "git+https://github.com/darkmatter/skills";
     darkmatter-skills.flake = false;
+    # Source only: nix/files imports its flake-parts module directly, as
+    # upstream recommends.
+    files.url = "github:mightyiam/files";
+    files.flake = false;
   };
 
   outputs = inputs @ {flake-parts, ...}:
