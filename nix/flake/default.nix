@@ -11,6 +11,7 @@
     ++ lib.optionals (builtins.pathExists ../../apps) [
       inputs.prelude.flakeModules.default
       ../prelude.nix
+      ../files
       ./apps
       ./checks
       ./packages

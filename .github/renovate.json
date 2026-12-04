@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "datasourceTemplate": "github-tags",
+      "description": "GitHub Actions referenced from Nix sources, such as nix/files/ci-workflow.nix.",
+      "managerFilePatterns": [
+        "/^nix/files/.+\\.nix$/"
+      ],
+      "matchStrings": [
+        "uses = \"(?<depName>[^\"@]+)@(?<currentValue>[^\"]+)\";"
+      ]
+    }
+  ],
+  "extends": [
+    "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose"
+      ],
+      "pinDigests": true
+    },
+    {
+      "description": "Rendered from Nix: Renovate updates the Nix source instead.",
+      "enabled": false,
+      "matchFileNames": [
+        ".config/dependency-cruiser.json",
+        ".gitattributes",
+        ".github/renovate.json",
+        ".github/workflows/ci.yaml",
+        ".gitignore",
+        ".sops.yaml",
+        "tsconfig.json"
+      ]
+    }
+  ]
+}

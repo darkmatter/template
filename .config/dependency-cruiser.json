@@ -1,0 +1,115 @@
+{
+  "forbidden": [
+    {
+      "comment": "App/root code may import a package's entry point (its src/index.ts, re-exported as the package root), but nothing else inside the package.",
+      "from": {
+        "pathNot": "^packages/"
+      },
+      "name": "entrypoint-boundary-from-app",
+      "severity": "error",
+      "to": {
+        "path": "^packages/[^/]+/src/(?!index\\.ts$).+"
+      }
+    },
+    {
+      "comment": "A package's own files import each other freely, but may reach OTHER packages only through their entry points, never their internals.",
+      "from": {
+        "path": "^packages/([^/]+)/",
+        "pathNot": "^packages/([^/]+)/tests?/"
+      },
+      "name": "entrypoint-boundary-across-packages",
+      "severity": "error",
+      "to": {
+        "path": "^packages/[^/]+/src/(?!index\\.ts$).+",
+        "pathNot": "^packages/$1/"
+      }
+    },
+    {
+      "comment": "A package's tests exercise it through its entry points like everyone else: they may import any package's entry points and their own test/ fixtures, but never any package's internals, not even their own.",
+      "from": {
+        "path": "^packages/([^/]+)/tests?/"
+      },
+      "name": "tests-through-entrypoints",
+      "severity": "error",
+      "to": {
+        "path": "^packages/[^/]+/src/(?!index\\.ts$).+",
+        "pathNot": "^packages/$1/tests?/"
+      }
+    },
+    {
+      "comment": "Ported from the retired turbo boundaries tag rule `app` (dependents: app only): nothing outside apps/ may import app code. Package-level (manifest) edges are not checked; imports are.",
+      "from": {
+        "pathNot": "^apps/"
+      },
+      "name": "apps-are-top-level",
+      "severity": "error",
+      "to": {
+        "path": "^apps/"
+      }
+    },
+    {
+      "comment": "Ported from the retired turbo boundaries tag rule `internal` (dependencies: internal, leaf): the internal packages may not depend on service packages.",
+      "from": {
+        "path": "^packages/(sandbox-client|web-core)/"
+      },
+      "name": "internal-only-below-service",
+      "severity": "error",
+      "to": {
+        "path": "^packages/(agent-core|agent-demo|agent-runtime|agent-testkit|infra)/"
+      }
+    },
+    {
+      "comment": "Ported from the retired turbo boundaries tag rule `leaf` (dependencies: none): the tooling package depends on no other package.",
+      "from": {
+        "path": "^packages/tooling/"
+      },
+      "name": "leaf-depends-on-no-package",
+      "severity": "error",
+      "to": {
+        "path": "^packages/",
+        "pathNot": "^packages/tooling/"
+      }
+    },
+    {
+      "comment": "A package's tests/ folder is reachable only from tests: nothing else may import fixtures.",
+      "from": {
+        "pathNot": "^packages/([^/]+)/tests?/"
+      },
+      "name": "tests-folder-is-private",
+      "severity": "error",
+      "to": {
+        "path": "^packages/[^/]+/tests?/"
+      }
+    },
+    {
+      "comment": "No dependency cycles.",
+      "from": {},
+      "name": "no-circular",
+      "severity": "error",
+      "to": {
+        "circular": true
+      }
+    }
+  ],
+  "options": {
+    "doNotFollow": {
+      "path": "node_modules"
+    },
+    "enhancedResolveOptions": {
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".json"
+      ]
+    },
+    "exclude": {
+      "path": "(^|/)(node_modules|dist|target|\\.direnv|\\.alchemy)/"
+    },
+    "parser": "swc",
+    "tsConfig": {
+      "fileName": "tsconfig.json"
+    }
+  }
+}

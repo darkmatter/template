@@ -1,0 +1,9 @@
+# Generated from nix/files/default.nix by `x files` (nix run .#write-files).
+# Edit that file instead: `nix flake check` fails when this one drifts.
+/.config/dependency-cruiser.json linguist-generated=true
+/.gitattributes linguist-generated=true
+/.github/renovate.json linguist-generated=true
+/.github/workflows/ci.yaml linguist-generated=true
+/.gitignore linguist-generated=true
+/.sops.yaml linguist-generated=true
+/tsconfig.json linguist-generated=true

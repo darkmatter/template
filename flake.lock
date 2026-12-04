@@ -44,6 +44,22 @@
         "url": "https://github.com/darkmatter/skills"
       }
     },
+    "files": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796152556,
+        "narHash": "sha256-YeXVjTCkvh/q6FakFINq0JLxdv1JsWUsrhnbdSClzPE=",
+        "owner": "mightyiam",
+        "repo": "files",
+        "rev": "831654f92bd5c51cf33f8a2675d73bada602ffd1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mightyiam",
+        "repo": "files",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -158,6 +174,7 @@
       "inputs": {
         "bun2nix": "bun2nix",
         "darkmatter-skills": "darkmatter-skills",
+        "files": "files",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs",
         "prelude": "prelude",
