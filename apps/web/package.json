@@ -36,7 +36,7 @@
     "alchemy": "2.0.0-beta.85",
     "alchemy-sops": "0.8.1",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.2.0",
-    "vitest": "5.0.4"
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1",
+    "vitest": "5.1.0"
   }
 }
