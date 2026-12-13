@@ -13,7 +13,7 @@
     "tsconfig.json"
     "vite.config.ts"
     "turbo.json"
-    ".config/dependency-cruiser.cjs"
+    ".config/dependency-cruiser.json"
     "ops/policies/repo-root"
     "packages/agent-core"
     "packages/agent-demo"

@@ -5,8 +5,31 @@ import {
   style,
 } from "@effect/tsgo/oxlint-presets";
 import { organizationConfig } from "@repo/tooling/organization";
+import { readFileSync } from "node:fs";
 import type { OxlintConfig } from "vite-plus/lint";
 import { configDefaults, defineConfig } from "vite-plus";
+
+// Files rendered from Nix (nix/files/, ADR 0013) are listed in .gitattributes
+// as linguist-generated. Their renderer owns the layout and `nix flake check`
+// rejects drift, so oxfmt leaves them alone. Template slices ship without
+// .gitattributes and format everything.
+function generatedFiles(): string[] {
+  let attributes: string;
+  try {
+    attributes = readFileSync(
+      new URL(".gitattributes", import.meta.url),
+      "utf8",
+    );
+  } catch {
+    return [];
+  }
+  return attributes
+    .split("\n")
+    .filter(
+      (line) => line.startsWith("/") && line.includes("linguist-generated"),
+    )
+    .map((line) => line.slice(1, line.indexOf(" ")));
+}
 
 type ImportExtensionsRule = NonNullable<
   OxlintConfig["rules"]
@@ -123,6 +146,7 @@ export default defineConfig({
       ".agents/**",
       "packages/tooling/src/secrets.yaml",
       "vendor/**",
+      ...generatedFiles(),
     ],
     sortPackageJson: true,
   },
