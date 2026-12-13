@@ -210,8 +210,7 @@
     # README is the first docs page (styled as the project landing); the
     # starter page written by setup is a second entry. Add more as docs grow.
     docs.pages = [
-      { text = ./README.md; }
-      { text = ./docs/getting-started.md; }
+      { text = ../README.md; }
     ];
 
     # Preferred command-group order. Commands without a group list above every
