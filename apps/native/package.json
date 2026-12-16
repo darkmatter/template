@@ -18,7 +18,7 @@
     "@repo/agent-core": "workspace:*",
     "@repo/agent-demo": "workspace:*",
     "@yielded/agent": "0.1.0-beta.192",
-    "effect": "4.1.2"
+    "effect": "4.2.1"
   },
   "devDependencies": {
     "@repo/tooling": "workspace:*",

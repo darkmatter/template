@@ -17,10 +17,10 @@
     "@repo/agent-core": "workspace:*",
     "@yielded/agent": "0.1.0-beta.192",
     "@yielded/agent-testing": "0.1.0-beta.192",
-    "effect": "4.1.2"
+    "effect": "4.2.1"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.2",
+    "@effect/vitest": "4.2.1",
     "@repo/tooling": "workspace:*",
     "typescript": "^7.0.2",
     "vite-plus": "1.5.1",

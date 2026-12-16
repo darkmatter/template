@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.1.2",
+    "@effect/platform-bun": "4.2.1",
     "@orpc/client": "1.15.5",
     "@orpc/contract": "1.15.5",
     "@orpc/server": "1.15.5",
@@ -21,11 +21,11 @@
     "@repo/agent-core": "workspace:*",
     "@repo/agent-demo": "workspace:*",
     "@yielded/agent": "0.1.0-beta.192",
-    "effect": "4.1.2",
+    "effect": "4.2.1",
     "effect-orpc": "1.0.0"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.2",
+    "@effect/vitest": "4.2.1",
     "@repo/tooling": "workspace:*",
     "@types/bun": "^1.3.10",
     "@types/node": "^24.0.0",
