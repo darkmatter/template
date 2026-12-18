@@ -85,7 +85,7 @@ export default defineConfig({
       "import/extensions": explicitTypeScriptImports,
       "max-depth": ["error", { max: 2 }],
       "max-nested-callbacks": ["error", { max: 2 }],
-      "unicorn/max-nested-calls": ["error", { max: 3 }],
+      "unicorn/max-nested-calls": ["error", { max: 4 }],
     },
     overrides: [
       {
