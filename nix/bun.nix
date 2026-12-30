@@ -1524,9 +1524,9 @@
     url = "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz";
     hash = "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==";
   };
-  "hono@4.13.14" = fetchurl {
-    url = "https://registry.npmjs.org/hono/-/hono-4.13.14.tgz";
-    hash = "sha512-yhRLQ21U6qa9Hsu2N7Qcbh8tE+WKEcoErjIo56LeSGiGXGp9sA7UpE86Ui9uexb61KakiGwuHMn2QdV7w6i6kQ==";
+  "hono@4.13.27" = fetchurl {
+    url = "https://registry.npmjs.org/hono/-/hono-4.13.27.tgz";
+    hash = "sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==";
   };
   "ignore@7.0.12" = fetchurl {
     url = "https://registry.npmjs.org/ignore/-/ignore-7.0.12.tgz";
