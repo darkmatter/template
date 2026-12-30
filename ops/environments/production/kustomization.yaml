@@ -20,4 +20,4 @@ patches:
 images:
   - name: ghcr.io/example/agent-demo
     newName: ghcr.io/darkmatter/template
-    digest: sha256:6f50e28ed7b87d823c336e5cea59a51419dbfaa024be7f841c06fbb8cc9797fb
+    digest: sha256:4ff2289c55d9ccccd02d21dac8cc9fc74bb2a56a7004d09b714fae274aa1ccf5
